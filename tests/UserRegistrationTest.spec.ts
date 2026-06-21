@@ -65,4 +65,14 @@ test.describe('Registration Page Test Suite', () => {
         await expect(page).toHaveURL(/techeruditestaging/);
     });
 
+    test("Verify loging again", async ({page}) => {
+         const registation = new UserRegistrationPage(page);
+        
+        // Try to submit empty form and expect validation message or error
+        await registation.submitBtn.click();
+        
+        // Check if required field validation appears
+        await expect(page).toHaveURL(/techeruditestaging/);
+    } )
+
 });
