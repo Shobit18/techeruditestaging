@@ -13,7 +13,7 @@ test.describe('Registration Page Test Suite', () => {
 
         await registation.signUpNewUser({
             userName: 'shobit',
-            email: 'shobit@gmail.com',
+            email: 'shobi22@gmail.com',
             password: 'test123',
             phone: '7229096522',
             dob: '2000-05-20',
