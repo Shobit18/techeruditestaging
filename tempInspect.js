@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto('https://techeruditestaging.com/qa-practical/');
+  await page.locator('#name-input').fill('Test User');
+  await page.locator('#email-input').fill('test@example.com');
+  await page.locator('input[name="phone"]').fill('7229096522');
+  await page.locator('input[name="dob"]').fill('2000-05-20');
+  await page.locator('input[name="password"]').fill('Test@1234');
+  await page.locator('#gender-select').selectOption('male');
+  await page.locator('#signature-canvas').click({ position: { x: 50, y: 30 } });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.waitForTimeout(2000);
+  const failed = await page.locator('text=Submission failed').count();
+  const success = await page.locator('text=Submission successful').count();
+  const any = await page.locator('text=Submission').allTextContents();
+  console.log('failed=', failed, 'success=', success);
+  console.log('all text matches:', any);
+  await browser.close();
+})();
